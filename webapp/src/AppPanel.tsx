@@ -77,6 +77,10 @@ export default function AppPanel(_props: AppPanelProps) {
     );
   }
 
+  // The admin shell's wrapper only sets a min-height, so a percentage height
+  // has nothing to resolve against and the iframe falls back to 150px. Size it
+  // to the space the wrapper reserves below the admin header instead; dvh
+  // tracks Safari's collapsing toolbars on iOS.
   return (
     <iframe
       src={CONSOLE_PATH}
@@ -84,7 +88,7 @@ export default function AppPanel(_props: AppPanelProps) {
       style={{
         border: 'none',
         width: '100%',
-        height: '100%',
+        height: 'calc(100dvh - 105px)',
         display: 'block',
       }}
     />
